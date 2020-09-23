@@ -58,6 +58,8 @@ The replay tool should produce animations similar to those below, which indicate
 
 TODO
 
+The processing device (e.g. GPU) should have at minimum 6 GB of memory, in order to run the `xreg-ipcai-global-pelvis-regi` tool with parameters matching the IPCAI/IJCARS paper.
+
 ## Projection of 3D Annotations into 2D
 
 ## Intraoperative Registration Using Neural Network Annotations
