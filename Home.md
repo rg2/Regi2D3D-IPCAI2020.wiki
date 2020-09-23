@@ -99,6 +99,25 @@ xreg-remap-tile-proj-data proj_96_seg.h5 proj_96_seg.png -o -b 1 --overlay-land-
 ![Processed Projection](images/proj_96_proc.png)
 ![Projection Segmentation](images/proj_96_seg.png)
 
+A few hundred of these annotations should allow you to train a neural network similar to this: https://github.com/rg2/DeepFluoroLabeling-IPCAI2020/tree/master/train_test_code
 
 ## Intraoperative Registration Using Neural Network Annotations
 
+At this point, a neural network should have been trained using the ground truth annotations produced in the previous section.
+The following examples assume that the training/testing process found [here](https://github.com/rg2/DeepFluoroLabeling-IPCAI2020/tree/master/train_test_code) was followed with the following files produced:
+  * `spec_1_test.h5`: Estimated segmentations and landmark heatmaps for all projection data of specimen 1
+  * `spec_1_lands.csv`: Estimated landmark locations for all projection data of specimen 1
+Although segmentations and landmark annotations are available for every projection, the demonstrations in this section will stay focused on projection 96.
+
+The following command will extract the estimated segmentation into PNG format.
+```
+python extract_seg_from_nn_h5.py spec_1_test.h5 96 proj_96_est_seg.png
+```
+The segmentation may be more easily visualized by loading into 3D Slicer:
+
+![3D Slicer Est. Seg.](images/proj_96_est_seg_slicer.png)
+
+The following command will extract the estimated landmarks into FCSV format:
+```
+python extract_fcsv_from_nn_csv.py spec_1_lands.csv 1 96 0.125 proj_96_est_lands.fcsv
+```
