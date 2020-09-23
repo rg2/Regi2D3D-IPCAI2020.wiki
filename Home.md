@@ -1,1 +1,29 @@
-Welcome to the Regi2D3D-IPCAI2020 wiki!
+# Example Usage
+
+## Obtaining the Dataset
+See https://github.com/rg2/DeepFluoroLabeling-IPCAI2020 for complete details on obtaining the dataset and HDF5 file layouts.
+The full resolution, non-preprocessed, dataset (`ipcai_2020_full_res_data.h5`) is used by these tools and is available [here](http://tiny.cc/ipcai_2020_full_res_data).
+
+## Extracting 3D Data
+The CT volume, CT volume segmentation, and 3D anatomical landmarks may be extracted using the [`xreg-ipcai-extract-3d-data`](TODO) tool.
+The specimen ID string is used to select which 3D data to extract.
+For example, the following command will extract the 3D data for specimen 1:
+```
+xreg-ipcai-extract-3d-data ipcai_2020_full_res_data.h5 17-1882 spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv
+```
+Examination of the extracted volumes and landmarks may conducted using 3D Slicer as shown by the screenshot below:
+
+TODO.
+
+## Extracting 2D Data
+2D projections are extracted using the [`xreg-ipcai-extract-proj-data`](TODO) tool.
+As shown by the command below, the specimen ID and projection index are used to select the 2D data to extract:
+```
+xreg-ipcai-extract-proj-data ipcai_2020_full_res_data.h5 17-1882 0 proj_96.h5
+```
+The projection may be previewed using the [`xreg-remap-tile-proj-data`](https://github.com/rg2/xreg/tree/master/apps/image_io/remap_and_tile_proj_data) tool, with the following command creating the projection preview below:
+```
+xreg-remap-tile-proj-data proj_96.h5 proj_96_01.png -d 0.25
+```
+
+TODO.
