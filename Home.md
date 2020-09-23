@@ -61,7 +61,7 @@ The replay tool should produce animations similar to those below, which also ind
 
 The processing device (e.g. GPU) should have at minimum 6 GB of memory, in order to run the `xreg-ipcai-global-pelvis-regi` tool with parameters matching the IPCAI/IJCARS paper.
 
-Next, the [`xreg-ipcai-global-femurs-pelvis-regi`](TODO) tool is used to register the femurs and refine the pelvis registration.
+Next, the [`xreg-ipcai-global-femurs-pelvis-regi`](../tree/master/global_femurs_pelvis_regi) tool is used to register the femurs and refine the pelvis registration.
 The previously computed pelvis registration is used as initialization.
 The below command will perform this registration (using the pelvis registration from method 1 as input):
 ```
