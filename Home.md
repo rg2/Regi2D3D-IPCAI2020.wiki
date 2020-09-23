@@ -26,4 +26,4 @@ The projection may be previewed using the [`xreg-remap-tile-proj-data`](https://
 xreg-remap-tile-proj-data proj_96.h5 proj_96_01.png -d 0.25
 ```
 
-TODO.
+![Projection 96 Preview](images/proj_96_01.png)
