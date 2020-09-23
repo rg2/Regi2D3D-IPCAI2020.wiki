@@ -54,11 +54,18 @@ xreg-ipcai-global-pelvis-regi -v 2 spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_
 xreg-regi2d3d-replay proj_96_global_pelvis_method_2_debug.h5 --proj-ds 0.5 --video-fps 10
 ```
 
-The replay tool should produce animations similar to those below, which indicate X:
+The replay tool should produce animations similar to those below, which also indicate a sufficient pelvis registration to continue:
 
 TODO
 
 The processing device (e.g. GPU) should have at minimum 6 GB of memory, in order to run the `xreg-ipcai-global-pelvis-regi` tool with parameters matching the IPCAI/IJCARS paper.
+
+Next, the [`xreg-ipcai-global-femurs-pelvis-regi`](TODO) tool is used to register the femurs and refine the pelvis registration.
+The previously computed pelvis registration is used as initialization.
+The below command will perform this registration (using the pelvis registration from method 1 as input):
+```
+TODO
+```
 
 ## Projection of 3D Annotations into 2D
 
