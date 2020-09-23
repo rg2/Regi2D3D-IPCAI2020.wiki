@@ -42,7 +42,8 @@ xreg-regi2d3d-replay proj_96_global_pelvis_method_1_debug.h5 --proj-ds 0.5 --vid
 ```
 This should create two movies (`edges.mp4` and `mov.mp4`) similar to the below animations:
 
-TODO
+![Global Pelvis Method 1 Edges](images/global_pelvis_m1_edges.gif)
+![Global Pelvis Method 1 DRRs](images/global_pelvis_m1_mov.gif)
 
 The edge overlay demonstrates that the pelvis registration is sufficient for further refinement and additional femur registration.
 Had the registration been insufficient, the second method could be invoked and replay movies created with the following commands:
