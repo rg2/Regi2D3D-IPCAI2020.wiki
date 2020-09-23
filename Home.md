@@ -113,6 +113,7 @@ The following command will extract the estimated segmentation into PNG format.
 ```
 python extract_seg_from_nn_h5.py spec_1_test.h5 96 proj_96_est_seg.png
 ```
+Note that this segmentation has dimensions that match the cropping and downsampling applied prior to projecting the 3D labels into 2D, and when the registration pipeline used later must match these dimensions during processing, or account for them in some other way.
 The segmentation may be more easily visualized by loading into 3D Slicer:
 
 ![3D Slicer Est. Seg.](images/proj_96_est_seg_slicer.png)
