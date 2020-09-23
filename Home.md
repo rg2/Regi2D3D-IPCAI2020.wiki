@@ -133,3 +133,6 @@ xreg-remap-tile-proj-data proj_96.h5 proj_96_w_lands.png -o -d 0.25
 
 ![Proj. 96 w/ Est. Lands](images/proj_96_w_lands.png)
 
+As only two landmarks were detected, classic approaches which rely on finding a PnP solution may not perform well.
+
+
