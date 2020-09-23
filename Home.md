@@ -158,6 +158,8 @@ to create movies similar to the following animations:
 ![Intraop. Meth. 1 Pelvis and Femurs Edges](images/intraop_meth_1_pelvis_femurs_edges.gif)
 ![Intraop. Meth. 1 Pelvis and Femurs DRRs](images/intraop_meth_1_pelvis_femurs_mov.gif)
 
+It is clear that this approach has failed.
+
 ### Method 2
 
 ### Method 3
