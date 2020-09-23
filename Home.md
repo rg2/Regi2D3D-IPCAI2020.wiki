@@ -13,7 +13,7 @@ xreg-ipcai-extract-3d-data ipcai_2020_full_res_data.h5 17-1882 spec_1_vol.nii.gz
 ```
 Examination of the extracted volumes and landmarks may conducted using 3D Slicer as shown by the screenshot below:
 
-TODO.
+![3D Slicer Preview 1](images/slicer_screen_3d_preview.png)
 
 ## Extracting 2D Data
 2D projections are extracted using the [`xreg-ipcai-extract-proj-data`](../tree/master/apps/extract_proj_data_from_large_h5) tool.
