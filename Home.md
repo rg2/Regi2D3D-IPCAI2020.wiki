@@ -161,5 +161,19 @@ to create movies similar to the following animations:
 It is clear that this approach has failed.
 
 ### Method 2
+The following command will perform the registration using method 2:
+```
+xreg-ipcai-intraop-pelvis-femurs-regi -v 2 spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv proj_96.h5 proj_96_seg.png proj_96_intraop_pelvis_regi_m2.h5 proj_96_intraop_left_femur_regi_m2.h5 proj_96_intraop_right_femur_regi_m2.h5 proj_96_intraop_left_femur_rel_pose_m2.h5 proj_96_intraop_right_femur_rel_pose_m2.h5 proj_96_intraop_debug_m2.h5                                                           
+```
+The replay tool may be used:
+```
+xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 proj_96_intraop_debug_m2.h5  
+```
+to create movies similar to the following animations:
+
+![Intraop. Meth. 2 Pelvis and Femurs Edges](images/intraop_meth_2_pelvis_femurs_edges.gif)
+![Intraop. Meth. 2 Pelvis and Femurs DRRs](images/intraop_meth_2_pelvis_femurs_mov.gif)
+
+It is clear that this approach has failed.
 
 ### Method 3
