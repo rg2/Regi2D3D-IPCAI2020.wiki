@@ -65,8 +65,19 @@ Next, the [`xreg-ipcai-global-femurs-pelvis-regi`](../tree/master/global_femurs_
 The previously computed pelvis registration is used as initialization.
 The below command will perform this registration (using the pelvis registration from method 1 as input):
 ```
-TODO
+xreg-ipcai-global-femurs-pelvis-regi -v spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv proj_96.h5 proj_96_global_pelvis_method_1_regi.h5 proj_96_global_pelvis_regi.h5 proj_96_global_left_femur_regi.h5 proj_96_global_right_femur_regi.h5 proj_96_global_debug.h5
 ```
+As before, the registration may be verified using the replay tool:
+```
+xreg-regi2d3d-replay proj_96_global_debug.h5 --proj-ds 0.5 --video-fps 10
+```
+Movies similar to the following animations should be produced:
+
+![Global Pelvis and Femurs Edges](images/global_pelvis_femurs_edges.gif)
+![Global Pelvis and Femurs DRRs](images/global_pelvis_femurs_mov.gif)
+
+According to the edges movie, the registration appears to be sufficient for the pelvis and left femur in order to project 3D annotations into 2D.
+The right femur is not visible and the global registration estimate should be marked as invalid.
 
 ## Projection of 3D Annotations into 2D
 
