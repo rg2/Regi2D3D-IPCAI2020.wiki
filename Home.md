@@ -135,14 +135,28 @@ xreg-remap-tile-proj-data proj_96.h5 proj_96_w_lands.png -o -d 0.25
 
 As only two landmarks were detected, classic approaches which rely on finding a PnP solution may not perform well.
 
-Now three intraoperative registration strategies will be evaluated using the [`xreg-ipcai-intraop-pelvis-femurs-regi`](../tree/master/apps/intraop_pelvis_femurs_regi) tool:
+Three intraoperative registration strategies will be evaluated using the [`xreg-ipcai-intraop-pelvis-femurs-regi`](../tree/master/apps/intraop_pelvis_femurs_regi) tool:
   1. Naive unconstrained intensity-only registration with the pelvis initialized at nominal AP pose,
   2. Attempt to solve the PnP problem to find the initial pelvis pose and then run an intensity-based registration,
   3. Combined intensity-based and landmark-based registration.
 
 Further details on these methods are provided in the IPCAI/IJCARS paper.
 
+The first positional argument of the `xreg-ipcai-intraop-pelvis-femurs-regi` specifies the method to use.
+
 ### Method 1
+The following command will perform the registration using method 1:
+```
+xreg-ipcai-intraop-pelvis-femurs-regi -v 1 spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv proj_96.h5 proj_96_seg.png proj_96_intraop_pelvis_regi_m1.h5 proj_96_intraop_left_femur_regi_m1.h5 proj_96_intraop_right_femur_regi_m1.h5 proj_96_intraop_left_femur_rel_pose_m1.h5 proj_96_intraop_right_femur_rel_pose_m1.h5 proj_96_intraop_debug_m1.h5
+```
+The replay tool may be used:
+```
+xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 proj_96_intraop_debug_m1.h5
+```
+to create movies similar to the following animations:
+
+![Intraop. Meth. 1 Pelvis and Femurs Edges](images/intraop_meth_1_pelvis_femurs_edges.gif)
+![Intraop. Meth. 1 Pelvis and Femurs DRRs](images/intraop_meth_1_pelvis_femurs_mov.gif)
 
 ### Method 2
 
