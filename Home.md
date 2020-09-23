@@ -27,3 +27,10 @@ xreg-remap-tile-proj-data proj_96.h5 proj_96_01.png -d 0.25
 ```
 
 ![Projection 96 Preview](images/proj_96_01.png)
+
+## Offline Global Registrations
+
+## Projection of 3D Annotations into 2D
+
+## Intraoperative Registration Using Neural Network Annotations
+
