@@ -19,7 +19,7 @@ TODO.
 2D projections are extracted using the [`xreg-ipcai-extract-proj-data`](../tree/master/apps/extract_proj_data_from_large_h5) tool.
 As shown by the command below, the specimen ID and projection index are used to select the 2D data to extract:
 ```
-xreg-ipcai-extract-proj-data ipcai_2020_full_res_data.h5 17-1882 0 proj_96.h5
+xreg-ipcai-extract-proj-data ipcai_2020_full_res_data.h5 17-1882 96 proj_96.h5
 ```
 The projection may be previewed using the [`xreg-remap-tile-proj-data`](https://github.com/rg2/xreg/tree/master/apps/image_io/remap_and_tile_proj_data) tool, with the following command creating the projection preview below:
 ```
