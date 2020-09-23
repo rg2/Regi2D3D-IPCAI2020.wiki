@@ -61,7 +61,7 @@ The replay tool should produce animations similar to those below, which also ind
 
 The processing device (e.g. GPU) should have at minimum 6 GB of memory, in order to run the `xreg-ipcai-global-pelvis-regi` tool with parameters matching the IPCAI/IJCARS paper.
 
-Next, the [`xreg-ipcai-global-femurs-pelvis-regi`](../tree/master/global_femurs_pelvis_regi) tool is used to register the femurs and refine the pelvis registration.
+Next, the [`xreg-ipcai-global-femurs-pelvis-regi`](../tree/master/apps/global_femurs_pelvis_regi) tool is used to register the femurs and refine the pelvis registration.
 The previously computed pelvis registration is used as initialization.
 The below command will perform this registration (using the pelvis registration from method 1 as input):
 ```
@@ -80,6 +80,25 @@ According to the edges movie, the registration appears to be sufficient for the 
 The right femur is not visible and the global registration estimate should be marked as invalid.
 
 ## Projection of 3D Annotations into 2D
+
+Now that the poses of the pelvis and left femur are known with respect to this projection, we are ready to project the 3D annotations into 2D using the [`xreg-ipcai-proj-3d-labels-into-2d`](../tree/master/apps/proj_3d_labels_into_2d) tool.
+The following command will create segmentations and preprocess the projection according to the parameters used in the IPCAI/IJCARS paper:
+```
+xreg-ipcai-proj-3d-labels-into-2d -v spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv proj_96.h5 proj_96_global_pelvis_regi.h5 proj_96_global_left_femur_regi.h5 proj_96_global_right_femur_regi.h5 proj_96_seg.h5 -d 0.125 --preproc -i proj_96_proc.h5 --pat-up
+```
+Specifically, the projection is cropped by 50 pixels about its border, log transformed, and then downsampled 8x in each dimension.
+The output projection files are all oriented to have the patient "up."
+The following commands demonstrate using the remap tool to preview the data and should yield images similar to those below:
+```
+xreg-remap-tile-proj-data proj_96_proc.h5 proj_96_proc.png -o -b 1 --overlay-land-radius 5 --overlay-land-thickness 2 
+```
+```
+xreg-remap-tile-proj-data proj_96_seg.h5 proj_96_seg.png -o -b 1 --overlay-land-radius 5 --overlay-land-thickness 2 --seg-u8
+```
+
+![Processed Projection](images/proj_96_proc.png)
+![Projection Segmentation](images/proj_96_seg.png)
+
 
 ## Intraoperative Registration Using Neural Network Annotations
 
