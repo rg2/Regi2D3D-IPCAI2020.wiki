@@ -5,7 +5,7 @@ See https://github.com/rg2/DeepFluoroLabeling-IPCAI2020 for complete details on 
 The full resolution, non-preprocessed, dataset (`ipcai_2020_full_res_data.h5`) is used by these tools and is available [here](http://tiny.cc/ipcai_2020_full_res_data).
 
 ## Extracting 3D Data
-The CT volume, CT volume segmentation, and 3D anatomical landmarks may be extracted using the [`xreg-ipcai-extract-3d-data`](TODO) tool.
+The CT volume, CT volume segmentation, and 3D anatomical landmarks may be extracted using the [`xreg-ipcai-extract-3d-data`](../tree/master/apps/extract_3d_data_from_large_h5) tool.
 The specimen ID string is used to select which 3D data to extract.
 For example, the following command will extract the 3D data for specimen 1:
 ```
@@ -16,7 +16,7 @@ Examination of the extracted volumes and landmarks may conducted using 3D Slicer
 TODO.
 
 ## Extracting 2D Data
-2D projections are extracted using the [`xreg-ipcai-extract-proj-data`](TODO) tool.
+2D projections are extracted using the [`xreg-ipcai-extract-proj-data`](../tree/master/apps/extract_proj_data_from_large_h5) tool.
 As shown by the command below, the specimen ID and projection index are used to select the 2D data to extract:
 ```
 xreg-ipcai-extract-proj-data ipcai_2020_full_res_data.h5 17-1882 0 proj_96.h5
