@@ -114,6 +114,7 @@ The following command will extract the estimated segmentation into PNG format.
 python extract_seg_from_nn_h5.py spec_1_test.h5 96 proj_96_est_seg.png
 ```
 Note that this segmentation has dimensions that match the cropping and downsampling applied prior to projecting the 3D labels into 2D, and when the registration pipeline used later must match these dimensions during processing, or account for them in some other way.
+
 The segmentation may be more easily visualized by loading into 3D Slicer:
 
 ![3D Slicer Est. Seg.](images/proj_96_est_seg_slicer.png)
@@ -122,3 +123,13 @@ The following command will extract the estimated landmarks into FCSV format:
 ```
 python extract_fcsv_from_nn_csv.py spec_1_lands.csv 1 96 0.125 proj_96_est_lands.fcsv
 ```
+The extracted FCSV may be inserted into the original projection file using the [`xreg-add-lands-to-proj-data`](https://github.com/rg2/xreg/tree/master/apps/image_io/add_lands_to_proj_data) tool, and then remapped for verification:
+```
+xreg-add-lands-to-proj-data proj_96.h5 proj_96_est_lands.fcsv
+```
+```
+xreg-remap-tile-proj-data proj_96.h5 proj_96_w_lands.png -o -d 0.25
+```
+
+![Proj. 96 w/ Est. Lands](images/proj_96_w_lands.png)
+
