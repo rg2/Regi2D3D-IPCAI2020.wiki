@@ -56,7 +56,8 @@ xreg-regi2d3d-replay proj_96_global_pelvis_method_2_debug.h5 --proj-ds 0.5 --vid
 
 The replay tool should produce animations similar to those below, which also indicate a sufficient pelvis registration to continue:
 
-TODO
+![Global Pelvis Method 2 Edges](images/global_pelvis_m2_edges.gif)
+![Global Pelvis Method 2 DRRs](images/global_pelvis_m2_mov.gif)
 
 The processing device (e.g. GPU) should have at minimum 6 GB of memory, in order to run the `xreg-ipcai-global-pelvis-regi` tool with parameters matching the IPCAI/IJCARS paper.
 
