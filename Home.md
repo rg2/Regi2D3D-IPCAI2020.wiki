@@ -36,6 +36,10 @@ A registration using method is run using the following command:
 ```
 xreg-ipcai-global-pelvis-regi -v 1 spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv proj_96.h5  proj_96_global_pelvis_method_1_regi.h5 proj_96_global_pelvis_method_1_debug.h5
 ```
+The registration may be verified using the [`xreg-regi2d3d-replay`](https://github.com/rg2/xreg/tree/master/apps/image_io/regi2d3d_replay) tool as demonstrated by the following command:
+```
+xreg-regi2d3d-replay proj_96_global_pelvis_method_1_debug.h5 --proj-ds 0.5 --video-fps 10
+```
 
 ## Projection of 3D Annotations into 2D
 
