@@ -40,6 +40,22 @@ The registration may be verified using the [`xreg-regi2d3d-replay`](https://gith
 ```
 xreg-regi2d3d-replay proj_96_global_pelvis_method_1_debug.h5 --proj-ds 0.5 --video-fps 10
 ```
+This should create two movies (`edges.mp4` and `mov.mp4`) similar to the below animations:
+
+TODO
+
+The edge overlay demonstrates that the pelvis registration is sufficient for further refinement and additional femur registration.
+Had the registration been insufficient, the second method could be invoked and replay movies created with the following commands:
+```
+xreg-ipcai-global-pelvis-regi -v 2 spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv proj_96.h5  proj_96_global_pelvis_method_2_regi.h5 proj_96_global_pelvis_method_2_debug.h5
+```
+```
+xreg-regi2d3d-replay proj_96_global_pelvis_method_2_debug.h5 --proj-ds 0.5 --video-fps 10
+```
+
+The replay tool should produce animations similar to those below, which indicate X:
+
+TODO
 
 ## Projection of 3D Annotations into 2D
 
