@@ -29,6 +29,13 @@ xreg-remap-tile-proj-data proj_96.h5 proj_96_01.png -d 0.25
 ![Projection 96 Preview](images/proj_96_01.png)
 
 ## Offline Global Registrations
+The [`xreg-ipcai-global-pelvis-regi`](TODO) tool will attempt to register the pelvis to projection 96 without any 2D annotations or manually adjusted initialization.
+The first positional argument must be either `1` or `2` and is used to specify the global registration strategy.
+See the IPCAI/IJCARS paper for the details of each approach.
+A registration using method is run using the following command:
+```
+xreg-ipcai-global-pelvis-regi -v 1 spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv proj_96.h5  proj_96_global_pelvis_method_1_regi.h5 proj_96_global_pelvis_method_1_debug.h5
+```
 
 ## Projection of 3D Annotations into 2D
 
