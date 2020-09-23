@@ -135,10 +135,11 @@ xreg-remap-tile-proj-data proj_96.h5 proj_96_w_lands.png -o -d 0.25
 
 As only two landmarks were detected, classic approaches which rely on finding a PnP solution may not perform well.
 
-Now three intraoperative registration strategies will be evaluated using the [`xreg-ipcai-intraop-pelvis-femurs-regi`](intraop_pelvis_femurs_regi) tool:
+Now three intraoperative registration strategies will be evaluated using the [`xreg-ipcai-intraop-pelvis-femurs-regi`](../tree/master/apps/intraop_pelvis_femurs_regi) tool:
   1. Naive unconstrained intensity-only registration with the pelvis initialized at nominal AP pose,
   2. Attempt to solve the PnP problem to find the initial pelvis pose and then run an intensity-based registration,
   3. Combined intensity-based and landmark-based registration.
+
 Further details on these methods are provided in the IPCAI/IJCARS paper.
 
 ### Method 1
