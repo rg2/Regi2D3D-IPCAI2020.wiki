@@ -189,3 +189,7 @@ to create movies similar to the following animations:
 
 ![Intraop. Meth. 3 Pelvis and Femurs Edges](images/intraop_meth_3_pelvis_femurs_edges.gif)
 ![Intraop. Meth. 3 Pelvis and Femurs DRRs](images/intraop_meth_3_pelvis_femurs_mov.gif)
+
+Unlike the previous two approaches, this method is able to register both the pelvis and the left femur.
+
+The `proj_96_intraop_left_femur_rel_pose_m3.h5` file is a relative pose of the left femur with respect to the pelvis and may be used to create a 3D visualization of bones.
