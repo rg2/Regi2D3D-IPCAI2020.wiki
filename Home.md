@@ -147,7 +147,7 @@ The first positional argument of the `xreg-ipcai-intraop-pelvis-femurs-regi` spe
 ### Method 1
 The following command will perform the registration using method 1:
 ```
-xreg-ipcai-intraop-pelvis-femurs-regi -v 1 spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv proj_96.h5 proj_96_seg.png proj_96_intraop_pelvis_regi_m1.h5 proj_96_intraop_left_femur_regi_m1.h5 proj_96_intraop_right_femur_regi_m1.h5 proj_96_intraop_left_femur_rel_pose_m1.h5 proj_96_intraop_right_femur_rel_pose_m1.h5 proj_96_intraop_debug_m1.h5
+xreg-ipcai-intraop-pelvis-femurs-regi -v 1 spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv proj_96.h5 proj_96_est_seg.png proj_96_intraop_pelvis_regi_m1.h5 proj_96_intraop_left_femur_regi_m1.h5 proj_96_intraop_right_femur_regi_m1.h5 proj_96_intraop_left_femur_rel_pose_m1.h5 proj_96_intraop_right_femur_rel_pose_m1.h5 proj_96_intraop_debug_m1.h5
 ```
 The replay tool may be used:
 ```
@@ -163,7 +163,7 @@ It is clear that this approach has failed.
 ### Method 2
 The following command will perform the registration using method 2:
 ```
-xreg-ipcai-intraop-pelvis-femurs-regi -v 2 spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv proj_96.h5 proj_96_seg.png proj_96_intraop_pelvis_regi_m2.h5 proj_96_intraop_left_femur_regi_m2.h5 proj_96_intraop_right_femur_regi_m2.h5 proj_96_intraop_left_femur_rel_pose_m2.h5 proj_96_intraop_right_femur_rel_pose_m2.h5 proj_96_intraop_debug_m2.h5                                                           
+xreg-ipcai-intraop-pelvis-femurs-regi -v 2 spec_1_vol.nii.gz spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv proj_96.h5 proj_96_est_seg.png proj_96_intraop_pelvis_regi_m2.h5 proj_96_intraop_left_femur_regi_m2.h5 proj_96_intraop_right_femur_regi_m2.h5 proj_96_intraop_left_femur_rel_pose_m2.h5 proj_96_intraop_right_femur_rel_pose_m2.h5 proj_96_intraop_debug_m2.h5                                                           
 ```
 The replay tool may be used:
 ```
