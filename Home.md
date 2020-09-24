@@ -202,4 +202,8 @@ The draw bones tool may be used to create the interactive 3D visualization with 
 ```
 xreg-pao-draw-bones --bg-color 1 1 1 spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv left --no-frag --hide-contra-femur --femur-not-rel-to-frag --femur-only-xform proj_96_intraop_left_femur_rel_pose_m3.h5 --pelvis-mesh spec_1_pelvis_mesh.h5
 ```
+The tool should produce views similar to the following:
 
+![Intraop. Meth. 3 Pelvis and Femurs 3D Viz 1](images/intraop_regi_meth_3_3d_viz_1.png)
+
+![Intraop. Meth. 3 Pelvis and Femurs 3D Viz 2](images/intraop_regi_meth_3_3d_viz_2.png)
