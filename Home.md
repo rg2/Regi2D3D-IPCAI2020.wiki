@@ -190,6 +190,16 @@ to create movies similar to the following animations:
 ![Intraop. Meth. 3 Pelvis and Femurs Edges](images/intraop_meth_3_pelvis_femurs_edges.gif)
 ![Intraop. Meth. 3 Pelvis and Femurs DRRs](images/intraop_meth_3_pelvis_femurs_mov.gif)
 
-Unlike the previous two approaches, this method is able to register both the pelvis and the left femur.
+Unlike the previous two approaches, this method is able to successfully register both the pelvis and the left femur.
 
-The `proj_96_intraop_left_femur_rel_pose_m3.h5` file is a relative pose of the left femur with respect to the pelvis and may be used to create a 3D visualization of bones.
+The `proj_96_intraop_left_femur_rel_pose_m3.h5` file is a relative pose of the left femur with respect to the pelvis and may be used to create a 3D visualization of bones using the [draw bones tool](https://github.com/rg2/xreg/tree/master/apps/hip_surgery/pao/draw_bones).
+First, a surface mesh of the pelvis must be created by using the labels of each hemipelvis since the draw bones tool only supports one label per object.
+The following command will create such a mesh using the [`xreg-create-mesh`](https://github.com/rg2/xreg/tree/master/apps/mesh/create_mesh) tool:
+```
+xreg-create-mesh spec_1_vol_seg.nii.gz spec_1_pelvis_mesh.h5 1 2
+```
+The draw bones tool may be used to create the interactive 3D visualization with the following command:
+```
+xreg-pao-draw-bones --bg-color 1 1 1 spec_1_vol_seg.nii.gz spec_1_3d_lands.fcsv left --no-frag --hide-contra-femur --femur-not-rel-to-frag --femur-only-xform proj_96_intraop_left_femur_rel_pose_m3.h5 --pelvis-mesh spec_1_pelvis_mesh.h5
+```
+
