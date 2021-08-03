@@ -2,7 +2,7 @@
 
 ## Obtaining the Dataset
 See https://github.com/rg2/DeepFluoroLabeling-IPCAI2020 for complete details on obtaining the dataset and HDF5 file layouts.
-The full resolution, non-preprocessed, dataset (`ipcai_2020_full_res_data.h5`) is used by these tools and is available [here](http://tiny.cc/ipcai_2020_full_res_data).
+The full resolution, non-preprocessed, dataset (`ipcai_2020_full_res_data.h5`) is used by these tools and is available [here](https://doi.org/10.7281/T1/IFSXNV/EAN9GH).
 
 ## Extracting 3D Data
 The CT volume, CT volume segmentation, and 3D anatomical landmarks may be extracted using the [`xreg-ipcai-extract-3d-data`](../tree/master/apps/extract_3d_data_from_large_h5) tool.
